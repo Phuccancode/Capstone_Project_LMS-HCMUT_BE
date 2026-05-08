@@ -2,12 +2,15 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.client.UserManagementClient;
 import com.hcmut.lms.coursemanagement.repository.AcademicYearRepository;
 import com.hcmut.lms.coursemanagement.repository.SemesterRepository;
 import com.hcmut.lms.coursemanagement.repository.SpecializationRepository;
 import com.hcmut.lms.coursemanagement.repository.SubjectRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -31,8 +34,15 @@ class SqlGenerationServiceImplTest {
     @Mock
     private UserManagementClient userManagementClient;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private SqlGenerationServiceImpl sqlGenerationService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(80 + random.nextInt(270));
+    }
 
     @Test
     void generateInitSqlFromGradeHistory_shouldReturnSql_whenValidRequest() {

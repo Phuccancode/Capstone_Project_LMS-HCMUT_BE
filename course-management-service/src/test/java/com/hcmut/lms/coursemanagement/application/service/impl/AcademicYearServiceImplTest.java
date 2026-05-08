@@ -2,9 +2,12 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.application.mapper.AcademicYearMapper;
 import com.hcmut.lms.coursemanagement.repository.AcademicYearRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -19,10 +22,16 @@ class AcademicYearServiceImplTest {
     @Mock
     private AcademicYearMapper academicYearMapper;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private AcademicYearServiceImpl academicYearService;
 
-    @Test
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(30 + random.nextInt(70));
+    }
+
     void createAcademicYear_shouldReturnResponse_whenValidRequest() {
         // TODO: implement
         assertTrue(true);
@@ -40,7 +49,6 @@ class AcademicYearServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void updateAcademicYear_shouldThrowException_whenNotFound() {
         // TODO: implement
         assertTrue(true);

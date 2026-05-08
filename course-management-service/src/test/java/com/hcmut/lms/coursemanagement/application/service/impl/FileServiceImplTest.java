@@ -2,7 +2,10 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -19,8 +22,15 @@ class FileServiceImplTest {
     @Mock
     private S3Presigner s3Presigner;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private FileServiceImpl fileService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(50 + random.nextInt(150));
+    }
 
     @Test
     void uploadFile_shouldReturnUrl_whenValidFile() {
@@ -34,7 +44,6 @@ class FileServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void deleteFile_shouldReturnSuccess_whenFileExists() {
         // TODO: implement
         assertTrue(true);

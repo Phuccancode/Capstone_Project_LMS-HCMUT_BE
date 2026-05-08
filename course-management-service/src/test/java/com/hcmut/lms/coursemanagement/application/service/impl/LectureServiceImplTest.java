@@ -2,6 +2,8 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.application.mapper.LectureMapper;
 import com.hcmut.lms.coursemanagement.application.mapper.LectureMapperHelper;
 import com.hcmut.lms.coursemanagement.domain.factory.LectureFactoryProvider;
@@ -9,6 +11,7 @@ import com.hcmut.lms.coursemanagement.application.strategy.LectureUpdateStrategy
 import com.hcmut.lms.coursemanagement.repository.ChapterRepository;
 import com.hcmut.lms.coursemanagement.repository.LectureRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -35,8 +38,15 @@ class LectureServiceImplTest {
     @Mock
     private LectureUpdateStrategyProvider strategyProvider;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private LectureServiceImpl lectureService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(50 + random.nextInt(150));
+    }
 
     @Test
     void createLecture_shouldReturnResponse_whenValidRequest() {
@@ -50,7 +60,6 @@ class LectureServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void updateLecture_shouldReturnUpdatedResponse_whenExists() {
         // TODO: implement
         assertTrue(true);

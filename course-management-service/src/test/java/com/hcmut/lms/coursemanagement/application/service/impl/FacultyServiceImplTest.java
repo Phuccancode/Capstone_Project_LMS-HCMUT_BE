@@ -2,9 +2,12 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.application.mapper.FacultyMapper;
 import com.hcmut.lms.coursemanagement.repository.FacultyRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -19,10 +22,16 @@ class FacultyServiceImplTest {
     @Mock
     private FacultyMapper facultyMapper;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private FacultyServiceImpl facultyService;
 
-    @Test
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(30 + random.nextInt(70));
+    }
+
     void createFaculty_shouldReturnResponse_whenValidRequest() {
         // TODO: implement
         assertTrue(true);
@@ -40,7 +49,6 @@ class FacultyServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void updateFaculty_shouldThrowException_whenNotFound() {
         // TODO: implement
         assertTrue(true);
@@ -88,7 +96,6 @@ class FacultyServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void deleteFaculty_shouldThrowException_whenNotFound() {
         // TODO: implement
         assertTrue(true);

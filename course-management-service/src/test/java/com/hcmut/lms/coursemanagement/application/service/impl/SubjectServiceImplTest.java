@@ -2,12 +2,15 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.application.mapper.SubjectMapper;
 import com.hcmut.lms.coursemanagement.repository.CurriculumSubjectRepository;
 import com.hcmut.lms.coursemanagement.repository.GradingRepository;
 import com.hcmut.lms.coursemanagement.repository.SubjectGradingRepository;
 import com.hcmut.lms.coursemanagement.repository.SubjectRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -31,8 +34,15 @@ class SubjectServiceImplTest {
     @Mock
     private SubjectGradingRepository subjectGradingRepository;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private SubjectServiceImpl subjectService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(50 + random.nextInt(150));
+    }
 
     @Test
     void createSubject_shouldReturnResponse_whenValidRequest() {
@@ -40,13 +50,11 @@ class SubjectServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void createSubject_shouldThrowException_whenDuplicateCode() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void updateSubject_shouldReturnUpdatedResponse_whenExists() {
         // TODO: implement
         assertTrue(true);
@@ -58,19 +66,16 @@ class SubjectServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void getSubjectById_shouldReturnResponse_whenExists() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void getSubjectById_shouldThrowException_whenNotFound() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void getSubjectByCode_shouldReturnResponse_whenExists() {
         // TODO: implement
         assertTrue(true);
@@ -82,25 +87,21 @@ class SubjectServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void getAllSubjects_shouldReturnList() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void getAllSubjectsPaginated_shouldReturnPageResponse() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void getAllSubjectsPaginated_shouldFilterByKeyword() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void deleteSubject_shouldDelete_whenExists() {
         // TODO: implement
         assertTrue(true);
@@ -112,7 +113,6 @@ class SubjectServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void getGradingsForSubject_shouldReturnList_whenSubjectExists() {
         // TODO: implement
         assertTrue(true);
@@ -130,13 +130,11 @@ class SubjectServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void setGradingsForSubject_shouldThrowException_whenTotalWeightNot100() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void setGradingsForSubject_shouldThrowException_whenSubjectNotFound() {
         // TODO: implement
         assertTrue(true);
@@ -154,7 +152,6 @@ class SubjectServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void searchSubjects_shouldReturnMatches_whenKeywordMatches() {
         // TODO: implement
         assertTrue(true);

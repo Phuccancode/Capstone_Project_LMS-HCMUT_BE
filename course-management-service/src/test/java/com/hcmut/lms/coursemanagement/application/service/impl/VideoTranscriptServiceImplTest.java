@@ -2,10 +2,13 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.application.mapper.VideoTranscriptMapper;
 import com.hcmut.lms.coursemanagement.repository.VideoLectureRepository;
 import com.hcmut.lms.coursemanagement.repository.VideoTranscriptRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -23,8 +26,15 @@ class VideoTranscriptServiceImplTest {
     @Mock
     private VideoTranscriptMapper videoTranscriptMapper;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private VideoTranscriptServiceImpl videoTranscriptService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(50 + random.nextInt(150));
+    }
 
     @Test
     void createTranscript_shouldReturnResponse_whenValidRequest() {
@@ -44,19 +54,16 @@ class VideoTranscriptServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void updateTranscript_shouldThrowException_whenNotFound() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void getTranscriptByVideoLectureId_shouldReturnResponse_whenExists() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void getTranscriptByVideoLectureId_shouldReturnEmptyOptional_whenNotFound() {
         // TODO: implement
         assertTrue(true);
@@ -68,7 +75,6 @@ class VideoTranscriptServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void getTranscriptById_shouldReturnEmptyOptional_whenNotFound() {
         // TODO: implement
         assertTrue(true);

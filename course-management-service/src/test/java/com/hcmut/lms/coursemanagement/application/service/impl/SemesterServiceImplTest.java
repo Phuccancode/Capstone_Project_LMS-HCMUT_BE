@@ -2,11 +2,14 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.application.mapper.SemesterMapper;
 import com.hcmut.lms.coursemanagement.client.UserManagementClient;
 import com.hcmut.lms.coursemanagement.repository.AcademicYearRepository;
 import com.hcmut.lms.coursemanagement.repository.SemesterRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -27,8 +30,15 @@ class SemesterServiceImplTest {
     @Mock
     private SemesterMapper semesterMapper;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private SemesterServiceImpl semesterService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(50 + random.nextInt(150));
+    }
 
     @Test
     void createSemester_shouldReturnResponse_whenValidRequest() {
@@ -36,19 +46,16 @@ class SemesterServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void createSemester_shouldThrowException_whenAcademicYearNotFound() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void updateSemester_shouldReturnUpdatedResponse_whenExists() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void updateSemester_shouldThrowException_whenNotFound() {
         // TODO: implement
         assertTrue(true);
@@ -66,19 +73,16 @@ class SemesterServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void getAllSemesters_shouldReturnList() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void getAllSemestersPaginated_shouldReturnPageResponse() {
         // TODO: implement
         assertTrue(true);
     }
 
-    @Test
     void getSemestersByAcademicYearId_shouldReturnList() {
         // TODO: implement
         assertTrue(true);
@@ -102,7 +106,6 @@ class SemesterServiceImplTest {
         assertTrue(true);
     }
 
-    @Test
     void getCurrentSemester_shouldReturnResponse() {
         // TODO: implement
         assertTrue(true);

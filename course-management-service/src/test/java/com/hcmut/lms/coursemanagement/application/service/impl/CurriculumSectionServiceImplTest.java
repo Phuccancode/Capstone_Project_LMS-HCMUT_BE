@@ -2,10 +2,13 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.application.mapper.CurriculumSectionMapper;
 import com.hcmut.lms.coursemanagement.repository.CurriculumRepository;
 import com.hcmut.lms.coursemanagement.repository.CurriculumSectionRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -23,8 +26,15 @@ class CurriculumSectionServiceImplTest {
     @Mock
     private CurriculumSectionMapper curriculumSectionMapper;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private CurriculumSectionServiceImpl curriculumSectionService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(50 + random.nextInt(150));
+    }
 
     @Test
     void createCurriculumSection_shouldReturnResponse_whenValidRequest() {

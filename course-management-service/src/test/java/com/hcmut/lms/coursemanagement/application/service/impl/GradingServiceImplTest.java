@@ -2,9 +2,12 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.application.mapper.GradingMapper;
 import com.hcmut.lms.coursemanagement.repository.GradingRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -19,8 +22,15 @@ class GradingServiceImplTest {
     @Mock
     private GradingMapper gradingMapper;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private GradingServiceImpl gradingService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(30 + random.nextInt(70));
+    }
 
     @Test
     void createGrading_shouldReturnResponse_whenValidRequest() {

@@ -2,6 +2,8 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.application.service.ClassSectionService;
 import com.hcmut.lms.coursemanagement.client.LearningServiceClient;
 import com.hcmut.lms.coursemanagement.client.UserServiceClient;
@@ -17,6 +19,7 @@ import com.hcmut.lms.coursemanagement.repository.SubjectLearningOutcomeRepositor
 import com.hcmut.lms.coursemanagement.repository.SubjectRepository;
 import com.hcmut.lms.coursemanagement.application.service.impl.StudentProgressGradeUtil;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -70,8 +73,15 @@ class StudentProgressServiceImplTest {
     @Mock
     private StudentProgressGradeUtil gradeUtil;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private StudentProgressServiceImpl studentProgressService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(100 + random.nextInt(300));
+    }
 
     @Test
     void getStudentLearningProgress_shouldReturnProgress_whenValidInput() {

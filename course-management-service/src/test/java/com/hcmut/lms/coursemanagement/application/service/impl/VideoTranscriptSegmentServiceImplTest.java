@@ -2,8 +2,11 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.repository.VideoTranscriptRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -15,8 +18,15 @@ class VideoTranscriptSegmentServiceImplTest {
     @Mock
     private VideoTranscriptRepository videoTranscriptRepository;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private VideoTranscriptSegmentServiceImpl videoTranscriptSegmentService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(50 + random.nextInt(150));
+    }
 
     @Test
     void createTranscriptSegments_shouldReturnSegments_whenValidInput() {

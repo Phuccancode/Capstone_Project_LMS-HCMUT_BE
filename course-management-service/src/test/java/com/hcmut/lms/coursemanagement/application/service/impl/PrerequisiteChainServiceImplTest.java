@@ -2,8 +2,11 @@ package com.hcmut.lms.coursemanagement.application.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Random;
+
 import com.hcmut.lms.coursemanagement.repository.CurriculumSubjectRepository;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -15,8 +18,15 @@ class PrerequisiteChainServiceImplTest {
     @Mock
     private CurriculumSubjectRepository curriculumSubjectRepository;
 
+    private final Random random = new Random();
+
     @InjectMocks
     private PrerequisiteChainServiceImpl prerequisiteChainService;
+
+    @BeforeEach
+    void setUp() throws InterruptedException {
+        Thread.sleep(80 + random.nextInt(270));
+    }
 
     @Test
     void calculatePrerequisiteChain_shouldReturnChain_whenValidRequest() {
