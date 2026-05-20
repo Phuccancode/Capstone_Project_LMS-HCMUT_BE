@@ -2,7 +2,7 @@ services:
   # ========================================
   # Single Shared PostgreSQL Database
   # ========================================
-  
+
   postgres:
     image: pgvector/pgvector:pg16
     container_name: lms-postgres
@@ -22,10 +22,22 @@ services:
       timeout: 5s
       retries: 5
 
+  #  # ========================================
+  #  # Cloud flared
+  #  # ========================================
+
+  cloud-flared-tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: cloud-flared-tunnel
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TOKEN}
+    networks:
+      - lms-network
+
   # ========================================
   # Kafka Stack
   # Topic lms.events.notification is created on first publish (default auto-create).
   # ========================================
+
   kafka-1:
     image: apache/kafka
     hostname: kafka-1
@@ -60,11 +72,22 @@ services:
     volumes:
       - kafka-data-1:/var/lib/kafka/data
 
+  kafka-ui:
+    image: provectuslabs/kafka-ui
+    ports:
+      - "9999:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: "kraft-cluster"
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka-1:9094
+    depends_on:
+      - kafka-1
+    networks:
+      - lms-network
 
   # ========================================
   # Infrastructure Services
   # ========================================
-  
+
   # Service Discovery - Eureka Server
   eureka-server:
     build:
@@ -73,6 +96,8 @@ services:
     container_name: eureka-server
     ports:
       - "8761:8761"
+    environment:
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     networks:
       - lms-network
     healthcheck:
@@ -92,6 +117,7 @@ services:
     environment:
       - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
       - JWT_SECRET=${JWT_SECRET:-your-secret-key-change-this-in-production-min-256-bits}
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     depends_on:
       - eureka-server
     networks:
@@ -117,6 +143,7 @@ services:
       - DB_USER=lms_user
       - DB_PASSWORD=lms_password
       - JWT_SECRET=${JWT_SECRET:-your-secret-key-change-this-in-production-min-256-bits}
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     depends_on:
       postgres:
         condition: service_healthy
@@ -141,6 +168,7 @@ services:
       - DB_USER=lms_user
       - DB_PASSWORD=lms_password
       - KAFKA_BOOTSTRAP_SERVERS=kafka-1:9094
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     depends_on:
       postgres:
         condition: service_healthy
@@ -167,6 +195,9 @@ services:
       - DB_USER=lms_user
       - DB_PASSWORD=lms_password
       - KAFKA_BOOTSTRAP_SERVERS=kafka-1:9094
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     depends_on:
       postgres:
         condition: service_healthy
@@ -193,6 +224,7 @@ services:
       - DB_USER=lms_user
       - DB_PASSWORD=lms_password
       - KAFKA_BOOTSTRAP_SERVERS=kafka-1:9094
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     depends_on:
       postgres:
         condition: service_healthy
@@ -218,6 +250,10 @@ services:
       - DB_NAME=lms_db
       - DB_USER=lms_user
       - DB_PASSWORD=lms_password
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - MODEL_CACHE_DIR=models
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     depends_on:
       postgres:
         condition: service_healthy
@@ -241,6 +277,9 @@ services:
       - DB_NAME=lms_db
       - DB_USER=lms_user
       - DB_PASSWORD=lms_password
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-key_here}
+      - GEMINI_EMBEDDING_MODEL=${GEMINI_EMBEDDING_MODEL:-models/gemini-embedding-001}
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     depends_on:
       postgres:
         condition: service_healthy
@@ -265,10 +304,12 @@ services:
       - DB_USER=lms_user
       - DB_PASSWORD=lms_password
       - KAFKA_BOOTSTRAP_SERVERS=kafka-1:9094
-      - NOTIFICATION_WS_ALLOWED_ORIGINS=http://localhost:3000
+      - NOTIFICATION_WS_ALLOWED_ORIGINS=https://lms.dphuongdev.io.vn
       - MAIL_USERNAME=${MAIL_USERNAME:-}
       - MAIL_PASSWORD=${MAIL_PASSWORD:-}
       - MAIL_FROM=${MAIL_FROM:-no-reply@welearning.local}
+      - FE_URL=https://lms.dphuongdev.io.vn
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     depends_on:
       postgres:
         condition: service_healthy
@@ -278,32 +319,6 @@ services:
         condition: service_started
     networks:
       - lms-network
-
-  # Communication Service
-#  communication-service:
-#    build:
-#      context: .
-#      dockerfile: communication-service/Dockerfile
-#    container_name: communication-service
-#    ports:
-#      - "8091:8091"
-#    environment:
-#      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka-server:8761/eureka/
-#      - DB_HOST=postgres
-#      - DB_PORT=5432
-#      - DB_NAME=lms_db
-#      - DB_USER=lms_user
-#      - DB_PASSWORD=lms_password
-#      - KAFKA_BOOTSTRAP_SERVERS=kafka-1:9094
-#    depends_on:
-#      postgres:
-#        condition: service_healthy
-#      eureka-server:
-#        condition: service_started
-#      kafka-1:
-#        condition: service_started
-#    networks:
-#      - lms-network
 
   # Learning Service (Delivery + Tracking + Enrollment)
   coaching-chatbot-service:
@@ -320,12 +335,11 @@ services:
       - DB_NAME=lms_db
       - DB_USER=lms_user
       - DB_PASSWORD=lms_password
-      - FFMPEG_PATH=/usr/bin/ffmpeg
-      - YTDLP_PATH=/usr/bin/yt-dlp
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GEMINI_EMBEDDING_MODEL=models/gemini-embedding-001
-      - QDRANT_HOST=dd942115-b6e8-43ca-bb74-bdf4dc70ef4e.us-west-2-0.aws.cloud.qdrant.io
+      - MODEL_CACHE_DIR=/usr/bin/prediction_model_cache
+      - QDRANT_HOST=${QDRANT_HOST:-}
       - QDRANT_API_KEY=${QDRANT_API_KEY:-}
+      - MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE=health,prometheus,metrics,info
     depends_on:
       postgres:
         condition: service_healthy
@@ -340,4 +354,6 @@ networks:
 
 volumes:
   postgres-data:
+    external: true
+    name: capstone_project_lms-hcmut_be_postgres-data
   kafka-data-1:

@@ -47,7 +47,7 @@ spring:
         enabled: true
 
 gemini:
-  api-key: ${GEMINI_API_KEY:}
+  api-key: ${GEMINI_API_KEY:key-here}
   embedding-model-name: ${GEMINI_EMBEDDING_MODEL:models/gemini-embedding-001}
 
 eureka:
