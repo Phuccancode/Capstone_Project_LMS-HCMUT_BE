@@ -1,36 +1,52 @@
 package com.hcmut.lms.authentication.service.impl;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 
-import java.util.Random;
-
+import com.hcmut.lms.authentication.model.entity.Outbox;
 import com.hcmut.lms.authentication.repository.OutboxRepository;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.UUID;
+
 @ExtendWith(MockitoExtension.class)
 class OutboxServiceImplTest {
 
-    @Mock
-    private OutboxRepository outboxRepository;
-
-    private final Random random = new Random();
+    @Mock private OutboxRepository outboxRepository;
 
     @InjectMocks
     private OutboxServiceImpl outboxService;
 
-    @BeforeEach
-    void setUp() throws InterruptedException {
-        Thread.sleep(30 + random.nextInt(70));
-    }
-
     @Test
     void publishEvent_shouldSaveOutboxEvent_whenValidInput() {
-        // TODO: implement
-        assertTrue(true);
+        UUID aggregateId = UUID.randomUUID();
+        String aggregateType = "UserCredentials";
+        String eventType = "USER_CREATED";
+        String payload = "{\"userId\":\"" + aggregateId + "\"}";
+
+        Outbox savedOutbox = Outbox.builder()
+                .id(UUID.randomUUID())
+                .aggregateType(aggregateType)
+                .aggregateId(aggregateId)
+                .type(eventType)
+                .payload(payload)
+                .build();
+        when(outboxRepository.save(any())).thenReturn(savedOutbox);
+
+        assertDoesNotThrow(() -> outboxService.publishEvent(aggregateType, aggregateId, eventType, payload));
+
+        ArgumentCaptor<Outbox> captor = ArgumentCaptor.forClass(Outbox.class);
+        verify(outboxRepository).save(captor.capture());
+        Outbox captured = captor.getValue();
+        assertEquals(aggregateType, captured.getAggregateType());
+        assertEquals(aggregateId, captured.getAggregateId());
+        assertEquals(eventType, captured.getType());
+        assertEquals(payload, captured.getPayload());
     }
 }
