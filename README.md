@@ -1,7 +1,7 @@
 # LMS Backend - HCMUT
 
 > Learning Management System Backend - Ho Chi Minh University of Technology  
-> Microservices Architecture với Spring Boot 3.5.0 + Spring Cloud 2025.0.0
+> Microservice architecture with Spring Boot 3.5.0 + Spring Cloud 2025.0.0
 
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://openjdk.org/)
 [![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.5.0-brightgreen.svg)](https://spring.io/projects/spring-boot)
@@ -9,7 +9,7 @@
 
 ---
 
-## 🏗️ Kiến Trúc Hệ Thống
+## 🏗️ System Architecture
 
 **11 Services:**
 - **Infrastructure (3):** Eureka Server, API Gateway, Config Server
@@ -21,7 +21,7 @@
 
 ## ⚡ Quick Start
 
-### 1️⃣ Yêu Cầu
+### 1️⃣ Requirements
 
 ```bash
 - Java 21+
@@ -53,13 +53,13 @@ docker-compose up -d postgres
 mvnw.cmd clean install
 ```
 
-### 4️⃣ Chạy Services
+### 4️⃣ Run the Services
 
 **Linux/Mac:**
 ```bash
 chmod +x start-all-services.sh
 ./start-all-services.sh
-# Services chạy ở foreground, nhấn Ctrl+C để stop tất cả
+# Services run in the foreground; press Ctrl+C to stop them all
 ```
 
 **Windows:**
@@ -72,12 +72,12 @@ start-all-services.bat
 docker-compose up -d
 ```
 
-### 5️⃣ Kiểm Tra
+### 5️⃣ Verify
 
 - **Eureka Dashboard:** http://localhost:8761
 - **API Gateway:** http://localhost:8080
 
-### 6️⃣ Check Status (Xem services nào đang chạy)
+### 6️⃣ Check Status (see which services are running)
 
 **Linux/Mac:**
 ```bash
@@ -89,7 +89,7 @@ docker-compose up -d
 check-services.bat
 ```
 
-**Output ví dụ:**
+**Example output:**
 ```
 Infrastructure Services:
 ● Eureka Server (port 8761) - RUNNING [PID: 12345, MEM: 450 MB]
@@ -107,32 +107,32 @@ Summary:
 
 ---
 
-## 🔧 Dừng Services
+## 🔧 Stopping Services
 
-### Dừng tất cả:
+### Stop everything:
 
-**Nếu đang chạy start-all-services.sh:**
+**If start-all-services.sh is running:**
 ```bash
-# Chỉ cần nhấn Ctrl+C trong terminal
+# Just press Ctrl+C in that terminal
 ```
 
-**Hoặc dùng script:**
+**Or use the script:**
 
 **Linux/Mac:**
 ```bash
-./stop-all-services.sh         # Dừng tất cả
-./stop-all-services.sh business # Chỉ dừng business services
-./stop-all-services.sh infra    # Chỉ dừng infrastructure
+./stop-all-services.sh          # Stop everything
+./stop-all-services.sh business # Stop business services only
+./stop-all-services.sh infra    # Stop infrastructure only
 ```
 
 **Windows:**
 ```cmd
-stop-all-services.bat          # Dừng tất cả
+stop-all-services.bat          # Stop everything
 stop-all-services.bat business
 stop-all-services.bat infra
 ```
 
-### Dừng 1 service cụ thể:
+### Stop a single service:
 
 **Linux/Mac:**
 ```bash
@@ -207,18 +207,18 @@ docker-compose down
 
 ## 🛠️ Development
 
-### Build một service
+### Run a single service
 ```bash
 cd user-management-service
 mvn spring-boot:run
 ```
 
-### Chạy tests
+### Run tests
 ```bash
 mvn test
 ```
 
-### Xem logs
+### View logs
 ```bash
 tail -f logs/user-management-service.log
 ```
@@ -232,7 +232,7 @@ curl http://localhost:8082/actuator/health
 
 ## 🐛 Troubleshooting
 
-**Kiểm tra services nào đang chạy:**
+**See which services are running:**
 ```bash
 # Linux/Mac
 ./check-services.sh
@@ -240,12 +240,12 @@ curl http://localhost:8082/actuator/health
 # Windows
 check-services.bat
 
-# Hoặc check thủ công
+# Or check manually
 lsof -i :8080  # Linux/Mac
 netstat -ano | findstr :8080  # Windows
 ```
 
-**Port đã được sử dụng:**
+**Port already in use:**
 ```bash
 # Linux/Mac
 lsof -ti:8080 | xargs kill -9
@@ -255,12 +255,12 @@ netstat -ano | findstr :8080
 taskkill /F /PID <PID>
 ```
 
-**Không kết nối được Eureka:**
-- Kiểm tra Eureka đang chạy: http://localhost:8761
-- Đợi 30-60s để services đăng ký
-- Restart service bị lỗi
+**Cannot connect to Eureka:**
+- Check that Eureka is running: http://localhost:8761
+- Wait 30–60 seconds for the services to register
+- Restart the failing service
 
-**Build thất bại:**
+**Build fails:**
 ```bash
 ./mvnw clean install -U -DskipTests
 ```
@@ -299,7 +299,7 @@ lms-backend/
 ## 🔒 Security
 
 - **Authentication:** JWT-based
-- **Authorization:** RBAC với endpoint-level permissions
+- **Authorization:** RBAC with endpoint-level permissions
 - **Inter-Service:** Service discovery via Eureka
 
 ---
@@ -326,8 +326,8 @@ Capstone Project - Learning Management System
 
 ## 📞 Support
 
-- Kiểm tra logs: `./logs/` directory
-- Xem Eureka Dashboard: http://localhost:8761
+- Check the logs in the `./logs/` directory
+- Open the Eureka dashboard: http://localhost:8761
 - Health check: `http://localhost:808X/actuator/health`
 
 ---
